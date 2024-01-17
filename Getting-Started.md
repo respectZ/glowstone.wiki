@@ -3,27 +3,30 @@
 
 ## A brief example
 ```go
-package main
+  package main
 
-import (
-	glowstone "github.com/respectZ/glowstone"
-)
+  import (
+    "path/filepath"
+    "github.com/respectZ/glowstone"
+  )
 
-func main() {
-	// Create a new `env` like project
-	project := glowstone.NewProject()
+  func main() {
+    // Create a project environment.
+    project := glowstone.NewProjectV2()
 
-	// Set your working directory. Below is the default value.
-	project.SetBPDir("./packs/BP/")
-	project.SetRPDir("./packs/RP/")
+    // Set your RP and BP path.
+    // Below is the default value.
+    project.BP.Path = filepath.Join("packs", "BP")
+    project.RP.Path = filepath.Join("packs", "RP")
 
-	// Loads en_US.lang, etc.
-	project.Initialize()
+    // Preload BP and RP packs from the path.
+    // Warning: this may causes some error for some compabilities.
+    // This isn't necessary if you didn't need read.
+    // Alternative option is by reading the required files only.
+    project.Preload()
 
-	// Do your stuff here
+    // Do something here.
 
-	// Don't forget to save!
-	project.Save()
-}
-
+    project.Save()
+  }
 ```
