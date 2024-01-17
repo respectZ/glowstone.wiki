@@ -19,6 +19,11 @@ func TestAnimationController(project *glowstone.Project) {
 	stateInitial := ac.States.New("initial")
 	// Adding transitions to default
 	stateInitial.Transitions.Add("default", "q.is_item_name_any('slot.weapon.mainhand', 'glowstone:netherite_dual_sword')")
+	// Alternatively, you can also do setter
+	stateInitial.Transitions.Set([]map[string]string{
+		{"default": "q.is_item_name_any('slot.weapon.mainhand', 'glowstone:netherite_dual_sword')"},
+		// Some other transitions
+	})
 
 	stateDefault := ac.States.New("default")
 	stateDefault.Transitions.Add("default", "!q.is_item_name_any('slot.weapon.mainhand', 'glowstone:netherite_dual_sword')")
