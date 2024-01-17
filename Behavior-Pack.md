@@ -8,7 +8,8 @@ import (
 )
 
 func TestAnimationController(project *glowstone.Project) {
-	// Create a new file for animation controller
+	// Create a new file for animation controller.
+	// Automatically saves to the project definition.
 	acFile := project.BP.AnimationController.New("weapon/netherite_dual_sword.animation_controllers.json")
 
 	// Create a new animation controller
